@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose: #9c4a60;
+  --color-muted: #75646a;
+  --color-ink: #3f2b30;
+  --color-paper: #fdfaf6;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+}
+
+body {
+  color: var(--color-ink);
+  background: linear-gradient(135deg, #f3e2e1, #f4ede4 45%, #e9d5c5) fixed;
+}
+
+@layer components {
+  .title { font-family: var(--font-serif); font-weight: 700; color: var(--color-rose); }
+  .card { background: var(--color-paper); border: 1px solid #eaded2; border-radius: 1.25rem; box-shadow: 0 12px 30px -16px rgb(120 70 60 / 0.3); }
+  .badge { display: grid; flex: none; place-items: center; width: 4rem; height: 4rem; border-radius: 999px; color: #fff; font-size: 1.75rem; }
+  .btn { display: inline-block; cursor: pointer; border-radius: 999px; background: var(--color-rose); color: #fff; padding: 0.7rem 1.5rem; font-weight: 600; text-align: center; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:disabled { cursor: default; opacity: 0.6; }
+  .btn-sm { padding: 0.35rem 1rem; }
+  .btn-ghost { background: transparent; color: var(--color-rose); border: 1px solid currentColor; }
+  .field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; }
+  .field input, .input { border: 1px solid #dccbc0; border-radius: 0.75rem; background: #fff; padding: 0.65rem 0.9rem; font-size: 1rem; font-weight: 400; }
+  .stage { display: flex; min-height: 22rem; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 1.5rem; text-align: center; }
+}
